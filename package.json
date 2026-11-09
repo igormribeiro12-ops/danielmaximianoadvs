@@ -3,9 +3,9 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify"
+    "bundle": "bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "5.6"
   }
 }
