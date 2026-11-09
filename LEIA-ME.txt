@@ -1,6 +1,12 @@
 Daniel Maximiano Advogados — site em TypeScript
 
-index.html        Só a casca da página: título, fontes, estilo e a chamada do script.
+ESTRUTURA DO REPOSITÓRIO
+
+public_html/      A pasta pronta para publicar na Hostinger. É o site inteiro.
+  index.html        Só a casca da página: título, fontes, estilo e a chamada do script.
+  dist/main.js      O código compilado. É o que o navegador executa.
+  assets/           Imagens (logo, fachada, fotos da equipe).
+  .htaccess         Cabeçalhos de segurança, redirecionamento para HTTPS e cache.
 src/              Todo o código, em TypeScript.
   main.ts           Monta a página e liga o menu.
   menu.ts           Menu do celular e cabeçalho.
@@ -9,13 +15,27 @@ src/              Todo o código, em TypeScript.
   data/team.ts      Profissionais do escritório.
   sections/         Uma função por seção da página.
   utils/html.ts     Funções de apoio.
-assets/           Imagens (logo, fachada, fotos da equipe).
-dist/main.js      O código compilado. É o que o navegador executa.
-vercel.json       Cabeçalhos de segurança (Vercel).
-_headers          Os mesmos cabeçalhos (Netlify / Cloudflare Pages).
 
-Para publicar: envie a pasta inteira. Não precisa instalar nada, o dist/main.js já está pronto.
+COMO PUBLICAR NA HOSTINGER
+
+Opção 1 — Gerenciador de Arquivos (mais simples):
+  1. Compacte o CONTEÚDO da pasta public_html (index.html, dist, assets, .htaccess) em um .zip.
+  2. No hPanel da Hostinger, abra Arquivos > Gerenciador de Arquivos e entre na pasta public_html do servidor.
+  3. Envie o .zip e extraia ali. O index.html deve ficar direto em public_html, não dentro de uma subpasta.
+
+Opção 2 — FTP (FileZilla):
+  Envie o conteúdo da pasta public_html local para a pasta public_html do servidor.
+
+Opção 3 — Git:
+  No hPanel, em Avançado > GIT, aponte para este repositório. Ele clona tudo,
+  então depois mova o conteúdo de public_html/ para a raiz do site, ou use as opções 1 ou 2.
+
+Não precisa instalar nada no servidor: o dist/main.js já está compilado.
+
+DEPOIS DE ALTERAR O CÓDIGO
 
 Depois de alterar qualquer arquivo em src/, recompile:
-  bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify
+  bun run bundle
+  (ou: bun build src/main.ts --outfile public_html/dist/main.js --format=iife --target=browser --minify)
 Para conferir os tipos: tsc --noEmit
+Depois, envie novamente o public_html/dist/main.js para o servidor.
