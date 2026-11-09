@@ -1,0 +1,21 @@
+Daniel Maximiano Advogados — site em TypeScript
+
+index.html        Só a casca da página: título, fontes, estilo e a chamada do script.
+src/              Todo o código, em TypeScript.
+  main.ts           Monta a página e liga o menu.
+  menu.ts           Menu do celular e cabeçalho.
+  types.ts          Tipos do conteúdo.
+  data/areas.ts     Textos das áreas de atuação.
+  data/team.ts      Profissionais do escritório.
+  sections/         Uma função por seção da página.
+  utils/html.ts     Funções de apoio.
+assets/           Imagens (logo, fachada, fotos da equipe).
+dist/main.js      O código compilado. É o que o navegador executa.
+vercel.json       Cabeçalhos de segurança (Vercel).
+_headers          Os mesmos cabeçalhos (Netlify / Cloudflare Pages).
+
+Para publicar: envie a pasta inteira. Não precisa instalar nada, o dist/main.js já está pronto.
+
+Depois de alterar qualquer arquivo em src/, recompile:
+  bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify
+Para conferir os tipos: tsc --noEmit

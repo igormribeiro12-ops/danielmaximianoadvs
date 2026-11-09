@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daniel Maximiano Advogados: banca moderna e especializada em Canaã dos Carajás – PA e região. Direito Empresarial, Trabalhista, Civil, Criminal, Previdenciário, Ambiental, Imobiliário e Compliance.">
+<meta name="theme-color" content="#0d0d0e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Daniel Maximiano Advogados | Canaã dos Carajás – PA">
+<meta property="og:description" content="Banca moderna e especializada em Canaã dos Carajás – PA.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<title>Daniel Maximiano Advogados | Canaã dos Carajás – PA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>:root{--font-cormorant:"Cormorant Garamond";--font-hanken:"Hanken Grotesk";}</style>
+<style type="text/tailwindcss">
+
+/* ==========================================================================
+   Tokens — Daniel Maximiano Advogados
+   Grafite profundo · off-white · dourado apenas como detalhe
+   ========================================================================== */
+
+@theme {
+  --color-ink: #0d0d0e;
+  --color-graphite: #151517;
+  --color-coal: #1e1e21;
+  --color-line-dark: #2c2c30;
+
+  --color-paper: #f6f4ef;
+  --color-bone: #ebe7de;
+  --color-sand: #d9d3c6;
+  --color-stone: #8d887e;
+  --color-muted: #5b574f;
+
+  --color-gold: #b39262;
+  --color-gold-soft: #cfb68c;
+  --color-gold-deep: #7a5f35; /* versão com contraste AA sobre fundo claro */
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Placeholders — dados ainda não fornecidos pelo escritório.
+   Propositalmente visíveis para facilitar a substituição antes da publicação.
+   -------------------------------------------------------------------------- */
+.ph {
+  display: inline;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  text-transform: none;
+  padding: 0.1em 0.45em;
+  border: 1px dashed color-mix(in srgb, var(--color-gold) 75%, transparent);
+  background: color-mix(in srgb, var(--color-gold) 9%, transparent);
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* --------------------------------------------------------------------------
+   Sublinhado de navegação (sem animação)
+   -------------------------------------------------------------------------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: 0;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Formulários
+   -------------------------------------------------------------------------- */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--field-line, var(--color-sand));
+  border-radius: 0;
+  padding: 0.7rem 0;
+  font-size: 1rem; /* evita zoom automático no iOS */
+  color: inherit;
+  appearance: none;
+}
+.field::placeholder {
+  color: var(--field-placeholder, var(--color-stone));
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+}
+.field[aria-invalid="true"] {
+  border-bottom-color: #a4483b;
+}
+select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b39262' stroke-width='1.2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  padding-right: 1.75rem;
+}
+select.field option {
+  color: #0d0d0e;
+}
+textarea.field {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.form-dark {
+  --field-line: #3a3a3f;
+  --field-placeholder: #77736b;
+}
+
+/* --------------------------------------------------------------------------
+   Páginas legais
+   -------------------------------------------------------------------------- */
+.prose-legal {
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.prose-legal h2 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 3rem 0 1rem;
+}
+.prose-legal p,
+.prose-legal ul {
+  margin: 0 0 1.1rem;
+}
+.prose-legal ul {
+  padding-left: 1.2rem;
+  list-style: none;
+}
+.prose-legal li {
+  position: relative;
+  margin-bottom: 0.45rem;
+}
+.prose-legal li::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.85em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+.prose-legal a {
+  color: var(--color-gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>
+<style>.hdr-solid{background:rgba(13,13,14,.94);backdrop-filter:blur(8px);border-color:#2c2c30!important}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}details[open] .pl{transform:rotate(45deg)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Daniel Maximiano Advogados","areaServed":["Canaã dos Carajás"],"address":{"@type":"PostalAddress","addressLocality":"Canaã dos Carajás","addressRegion":"PA","addressCountry":"BR"},"telephone":"(94) 98400-1075","email":"danielmaximiano@gmail.com.br","sameAs":["https://www.instagram.com/Dmadv_s"]}</script>
+</head>
+<body>
+<noscript><p style="padding:2rem;font-family:sans-serif">Daniel Maximiano Advogados — Canaã dos Carajás – PA. Ative o JavaScript para ver o site completo. Contato: (94) 98400-1075.</p></noscript>
+<script src="dist/main.js"></script>
+</body>
+</html>
