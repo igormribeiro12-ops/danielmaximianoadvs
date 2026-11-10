@@ -4,23 +4,33 @@ ESTRUTURA DO REPOSITÓRIO
 
 O site fica na raiz do repositório. É assim que a Hostinger espera encontrá-lo.
 
-index.html        Só a casca da página: título, fontes, estilo e a chamada do script.
+index.html        A página completa: SEO (título, descrição, dados para o Google),
+                  estilos e todo o conteúdo. As partes entre os marcadores
+                  <!-- build:... --> são geradas pelo `npm run build`: não edite à mão.
+robots.txt        Diz aos buscadores que podem ler o site e onde está o sitemap.
+sitemap.xml       Lista de páginas para o Google. A data é atualizada pelo build.
 googlea5541b5109f1999d.html
                   Verificação do Google Search Console. Não apague nem altere:
                   sem ele o Google perde a verificação do site.
 .htaccess         Página inicial, HTTPS, cabeçalhos de segurança, cache e bloqueio
                   do código-fonte para o público.
-dist/main.js      O código compilado. É o que o navegador executa.
-assets/           Imagens (logo, fachada, fotos da equipe).
+dist/main.js      O script do menu do celular (gerado pelo build).
+assets/           Imagens (logo, fachada, fotos da equipe). compartilhamento.jpg é a
+                  imagem que aparece quando o link do site é enviado no WhatsApp,
+                  Facebook, LinkedIn etc.
 
 src/              Todo o código, em TypeScript. Não é publicado: o .htaccess bloqueia.
-  main.ts           Monta a página e liga o menu.
+  page.ts           Junta as seções da página (usado pelo build).
+  main.ts           Liga o menu do celular (vira o dist/main.js).
+  styles.css        Cores, fontes e estilos próprios (o build gera o CSS final).
   menu.ts           Menu do celular e cabeçalho.
   types.ts          Tipos do conteúdo.
   data/areas.ts     Textos das áreas de atuação.
   data/team.ts      Profissionais do escritório.
   sections/         Uma função por seção da página.
   utils/html.ts     Funções de apoio.
+
+scripts/build.mjs O comando que monta o site (npm run build). Não é publicado.
 
 COMO PUBLICAR NA HOSTINGER
 
@@ -42,28 +52,43 @@ Opção 1 — Git (puxa direto do GitHub):
      automática e cadastre o webhook no GitHub.
 
 Opção 2 — Gerenciador de Arquivos:
-  1. Compacte em um .zip: index.html, .htaccess, googlea5541b5109f1999d.html, dist e assets.
+  1. Compacte em um .zip: index.html, .htaccess, robots.txt, sitemap.xml,
+     googlea5541b5109f1999d.html, dist e assets.
   2. No hPanel, abra Arquivos > Gerenciador de Arquivos e entre na pasta public_html.
   3. Envie o .zip e extraia ali mesmo. Confira que o index.html ficou direto em public_html.
 
 Opção 3 — FTP (FileZilla):
-  Envie index.html, .htaccess, googlea5541b5109f1999d.html, dist e assets para a pasta
-  public_html do servidor.
+  Envie index.html, .htaccess, robots.txt, sitemap.xml, googlea5541b5109f1999d.html,
+  dist e assets para a pasta public_html do servidor.
 
-Não precisa instalar nada no servidor: o dist/main.js já está compilado.
+Não precisa instalar nada no servidor: o index.html e o dist/main.js já vão prontos.
 
 DEPOIS DE ALTERAR O CÓDIGO
 
-Depois de alterar qualquer arquivo em src/, recompile:
-  bun run bundle
-  (ou: bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify)
-Para conferir os tipos: tsc --noEmit
-Depois, envie o dist/main.js atualizado para o servidor (ou implante de novo pelo Git).
+Textos, equipe e áreas ficam em src/. Depois de alterar qualquer arquivo ali, monte o site:
+  npm install       (só na primeira vez, para baixar as ferramentas)
+  npm run build     (gera o conteúdo e o CSS dentro do index.html e o dist/main.js)
+Para conferir os tipos: npm run typecheck
+Depois, envie o index.html (e o dist/main.js) para o servidor, ou implante de novo pelo Git.
+
+Importante: o conteúdo do site está escrito dentro do index.html, para o Google ler sem
+precisar rodar JavaScript. Por isso, sem o `npm run build` a alteração não aparece no site.
 
 TROCAR UMA FOTO OU UM TEXTO SEM O VISITANTE VER A VERSÃO ANTIGA
 
 O navegador guarda as fotos por 30 dias e o script por 7 dias. Se você trocar um arquivo
 mantendo o mesmo nome, quem já visitou o site continua vendo o antigo. Para evitar:
-  - Texto (script): em index.html, aumente o número em dist/main.js?v=2 (v=3, v=4...).
-  - Foto: em src/data/team.ts e em dist/main.js, aumente o número no fim do caminho,
-    por exemplo assets/equipe/daniel-maximiano.jpg?v=2 -> ?v=3.
+  - Textos: não precisa fazer nada. Eles estão no index.html, que o navegador confere a cada
+    visita, e o build já troca sozinho o número em dist/main.js?v=...
+  - Foto: em src/data/team.ts, aumente o número no fim do caminho, por exemplo
+    assets/equipe/daniel-maximiano.jpg?v=2 -> ?v=3, e rode npm run build.
+
+SEO (GOOGLE)
+
+  - Endereço oficial: https://danielmaximianoadvogados.com.br/ (sem www). O .htaccess
+    redireciona o www e o /index.html para ele.
+  - Título, descrição, imagem de compartilhamento e dados estruturados (escritório,
+    Daniel Maximiano, site) ficam no <head> do index.html, fora dos marcadores do build.
+    Se mudar telefone, Instagram ou áreas de atuação, atualize também o bloco
+    <script type="application/ld+json"> no index.html.
+  - Se um dia o site ganhar novas páginas, inclua cada uma no sitemap.xml.

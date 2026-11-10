@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielmaximianoadvogados.com.br/sitemap.xml

@@ -1,6 +1,6 @@
 # Cabeçalhos de segurança (Hostinger / Apache / LiteSpeed)
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
@@ -17,17 +17,27 @@ DirectoryIndex index.html
 
   # Esconde do público o código-fonte e os arquivos do repositório,
   # que vêm junto quando a Hostinger puxa o site do GitHub.
-  RewriteRule ^(\.git|src|node_modules)(/.*)?$ - [R=404,L]
+  RewriteRule ^(\.git|src|scripts|node_modules)(/.*)?$ - [R=404,L]
   RewriteRule ^(\.gitignore|package\.json|package-lock\.json|tsconfig\.json|LEIA-ME\.txt|README\.md)$ - [R=404,L]
+
+  # Endereço oficial sem "www": o Google passa a ver um site só, e não dois iguais.
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://danielmaximianoadvogados.com.br%{REQUEST_URI} [L,R=301]
+
+  # /index.html é a mesma página que /, então redireciona para /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://danielmaximianoadvogados.com.br/ [L,R=301]
 
   # Redireciona HTTP para HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# Cache de imagens e scripts
+# Cache de imagens e scripts. A página (HTML) é conferida a cada visita,
+# porque o conteúdo do site está dentro do index.html.
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType application/javascript "access plus 7 days"
