@@ -55,3 +55,11 @@ Depois de alterar qualquer arquivo em src/, recompile:
   (ou: bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify)
 Para conferir os tipos: tsc --noEmit
 Depois, envie o dist/main.js atualizado para o servidor (ou implante de novo pelo Git).
+
+TROCAR UMA FOTO OU UM TEXTO SEM O VISITANTE VER A VERSÃO ANTIGA
+
+O navegador guarda as fotos por 30 dias e o script por 7 dias. Se você trocar um arquivo
+mantendo o mesmo nome, quem já visitou o site continua vendo o antigo. Para evitar:
+  - Texto (script): em index.html, aumente o número em dist/main.js?v=2 (v=3, v=4...).
+  - Foto: em src/data/team.ts e em dist/main.js, aumente o número no fim do caminho,
+    por exemplo assets/equipe/daniel-maximiano.jpg?v=2 -> ?v=3.

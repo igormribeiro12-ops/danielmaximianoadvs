@@ -7,7 +7,7 @@ export const team: TeamContent = {
   "founder": {
     "name": "Daniel Maximiano",
     "role": "Sócio-fundador",
-    "photo": "assets/equipe/daniel-maximiano.jpg",
+    "photo": "assets/equipe/daniel-maximiano.jpg?v=2",
     "photoAlt": "Dr. Daniel Maximiano, sócio-fundador, no escritório",
     "bio": "Daniel Maximiano é sócio-fundador do escritório Daniel Maximiano Advogados. Com uma atuação alicerçada na excelência técnica e na eficiência, dedica-se à busca incansável por resultados estratégicos e resolutivos. Aliando sua sólida experiência prática à sua vivência como professor de Direito, atua de forma proativa para oferecer soluções jurídicas seguras, atendendo com rigor, ética e transparência aos interesses de cada cliente.",
     "facts": [
