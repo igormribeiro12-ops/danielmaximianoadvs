@@ -9,9 +9,18 @@
   Header always set Cross-Origin-Opener-Policy "same-origin"
 </IfModule>
 
-# Redireciona HTTP para HTTPS
+# Página inicial do site
+DirectoryIndex index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Esconde do público o código-fonte e os arquivos do repositório,
+  # que vêm junto quando a Hostinger puxa o site do GitHub.
+  RewriteRule ^(\.git|src|node_modules)(/.*)?$ - [R=404,L]
+  RewriteRule ^(\.gitignore|package\.json|package-lock\.json|tsconfig\.json|LEIA-ME\.txt|README\.md)$ - [R=404,L]
+
+  # Redireciona HTTP para HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "bundle": "bun build src/main.ts --outfile public_html/dist/main.js --format=iife --target=browser --minify"
+    "bundle": "bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify"
   },
   "devDependencies": {
     "typescript": "5.6"
