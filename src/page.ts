@@ -1,6 +1,6 @@
 /**
  * Daniel Maximiano Advogados — conteúdo da página.
- * Usado só pelo `npm run build`, que grava este HTML dentro do <body> do index.html.
+ * Usado só pelo `npm run montar`, que grava este HTML dentro do <body> do index.html.
  * Assim o Google e as redes sociais leem o site completo sem precisar rodar JavaScript.
  */
 import { renderAreas } from "./sections/areas";

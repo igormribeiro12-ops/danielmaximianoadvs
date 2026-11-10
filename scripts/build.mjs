@@ -1,5 +1,5 @@
 /**
- * Monta o site para publicação. Rode com: npm run build
+ * Monta o site para publicação. Rode com: npm run montar
  *
  * 1. Compila src/main.ts (menu do celular) em dist/main.js.
  * 2. Gera o HTML de todas as seções (src/page.ts) e grava dentro do <body> do index.html.

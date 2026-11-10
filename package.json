@@ -2,7 +2,7 @@
   "name": "daniel-maximiano-advogados",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "montar": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

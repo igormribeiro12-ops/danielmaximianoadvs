@@ -1,5 +1,5 @@
 /*
- * Estilos do site. Este arquivo é a fonte: o comando `npm run build` gera o CSS final
+ * Estilos do site. Este arquivo é a fonte: o comando `npm run montar` gera o CSS final
  * com o Tailwind e o coloca dentro do index.html. Não é publicado.
  */
 @import "tailwindcss" source(none);

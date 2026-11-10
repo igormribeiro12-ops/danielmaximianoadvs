@@ -6,7 +6,7 @@ O site fica na raiz do repositório. É assim que a Hostinger espera encontrá-l
 
 index.html        A página completa: SEO (título, descrição, dados para o Google),
                   estilos e todo o conteúdo. As partes entre os marcadores
-                  <!-- build:... --> são geradas pelo `npm run build`: não edite à mão.
+                  <!-- build:... --> são geradas pelo `npm run montar`: não edite à mão.
 robots.txt        Diz aos buscadores que podem ler o site e onde está o sitemap.
 sitemap.xml       Lista de páginas para o Google. A data é atualizada pelo build.
 googlea5541b5109f1999d.html
@@ -30,7 +30,7 @@ src/              Todo o código, em TypeScript. Não é publicado: o .htaccess 
   sections/         Uma função por seção da página.
   utils/html.ts     Funções de apoio.
 
-scripts/build.mjs O comando que monta o site (npm run build). Não é publicado.
+scripts/build.mjs O comando que monta o site (npm run montar). Não é publicado.
 
 COMO PUBLICAR NA HOSTINGER
 
@@ -67,12 +67,12 @@ DEPOIS DE ALTERAR O CÓDIGO
 
 Textos, equipe e áreas ficam em src/. Depois de alterar qualquer arquivo ali, monte o site:
   npm install       (só na primeira vez, para baixar as ferramentas)
-  npm run build     (gera o conteúdo e o CSS dentro do index.html e o dist/main.js)
+  npm run montar     (gera o conteúdo e o CSS dentro do index.html e o dist/main.js)
 Para conferir os tipos: npm run typecheck
 Depois, envie o index.html (e o dist/main.js) para o servidor, ou implante de novo pelo Git.
 
 Importante: o conteúdo do site está escrito dentro do index.html, para o Google ler sem
-precisar rodar JavaScript. Por isso, sem o `npm run build` a alteração não aparece no site.
+precisar rodar JavaScript. Por isso, sem o `npm run montar` a alteração não aparece no site.
 
 TROCAR UMA FOTO OU UM TEXTO SEM O VISITANTE VER A VERSÃO ANTIGA
 
@@ -81,7 +81,7 @@ mantendo o mesmo nome, quem já visitou o site continua vendo o antigo. Para evi
   - Textos: não precisa fazer nada. Eles estão no index.html, que o navegador confere a cada
     visita, e o build já troca sozinho o número em dist/main.js?v=...
   - Foto: em src/data/team.ts, aumente o número no fim do caminho, por exemplo
-    assets/equipe/daniel-maximiano.jpg?v=2 -> ?v=3, e rode npm run build.
+    assets/equipe/daniel-maximiano.jpg?v=2 -> ?v=3, e rode npm run montar.
 
 SEO (GOOGLE)
 
