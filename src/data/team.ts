@@ -58,15 +58,14 @@ export const team: TeamContent = {
     },
     {
       "name": "Natasha Silva",
-      "role": "Imobiliarista",
+      "role": "Analista Técnica de Regularização",
       "photo": "assets/equipe/natasha-silva.jpg",
-      "photoAlt": "Natasha Silva, imobiliarista",
+      "photoAlt": "Natasha Silva, analista técnica de regularização",
       "highlights": [
-        "Administradora",
-        "Corretora de imóveis",
         "Bacharel em Direito",
-        "Especialista em Direito Imobiliário, Análise Documental e Regularização de Imóveis Urbanos e Rurais",
-        "Escriturária e registradora de imóveis durante 10 anos"
+        "Especialista em tramitação de documentos rurais e urbanos",
+        "Atuação técnica em análise, organização e acompanhamento de processos documentais",
+        "Experiência em procedimentos de regularização documental de imóveis urbanos e rurais"
       ]
     },
     {
