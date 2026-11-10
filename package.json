@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "bundle": "bun build src/main.ts --outfile dist/main.js --format=iife --target=browser --minify",
     "montar": "node scripts/build.mjs"
   },
   "devDependencies": {

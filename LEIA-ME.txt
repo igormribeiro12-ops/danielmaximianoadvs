@@ -37,6 +37,11 @@ scripts/          Não é publicado.
                     package.json principal a cada implantação, e com essas ferramentas
                     lá a implantação falhou. Não mova para o principal.
 
+package.json      ATENÇÃO: a Hostinger roda `npm run bundle` a cada implantação (ela usa o
+                  Bun para gerar o dist/main.js no servidor). Não apague nem renomeie o
+                  comando "bundle", e não crie um comando chamado "build": nos dois casos
+                  a implantação falha ("Falha na construção").
+
 COMO PUBLICAR NA HOSTINGER
 
 Regra principal: o index.html precisa ficar DIRETO na pasta public_html do servidor,
