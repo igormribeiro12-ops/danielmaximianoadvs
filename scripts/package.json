@@ -1,0 +1,10 @@
+{
+  "name": "daniel-maximiano-advogados-ferramentas",
+  "private": true,
+  "description": "Ferramentas do npm run montar. Ficam fora do package.json principal para a Hostinger não precisar instalá-las.",
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.1.11"
+  }
+}

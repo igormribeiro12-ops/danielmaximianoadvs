@@ -1,9 +1,9 @@
 /*
  * Estilos do site. Este arquivo é a fonte: o comando `npm run montar` gera o CSS final
  * com o Tailwind e o coloca dentro do index.html. Não é publicado.
+ * O `@import "tailwindcss"` é acrescentado pelo scripts/build.mjs, porque o Tailwind
+ * fica instalado em scripts/node_modules.
  */
-@import "tailwindcss" source(none);
-@source "./**/*.ts";
 
 
 /* ==========================================================================

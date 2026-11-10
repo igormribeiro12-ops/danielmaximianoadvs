@@ -8,16 +8,28 @@
  * 5. Se o index.html mudou, atualiza a data no sitemap.xml.
  *
  * Só altera o que está entre os marcadores <!-- build:... --> do index.html.
+ *
+ * As ferramentas (esbuild e Tailwind) ficam em scripts/package.json, e não no
+ * package.json principal: assim a Hostinger e a Vercel não precisam instalá-las
+ * (o site já vai pronto). Na primeira vez, este script as instala sozinho.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build } from "esbuild";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const tools = dirname(fileURLToPath(import.meta.url));
+const root = join(tools, "..");
 const file = (name) => join(root, name);
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+
+// 0. Instala as ferramentas na primeira vez
+if (!existsSync(join(tools, "node_modules/esbuild")) || !existsSync(join(tools, "node_modules/.bin/tailwindcss"))) {
+  console.log("Instalando as ferramentas em scripts/node_modules (só na primeira vez)...");
+  execFileSync(npm, ["ci", "--no-audit", "--no-fund"], { cwd: tools, stdio: "inherit", shell: process.platform === "win32" });
+}
+const { build } = await import("esbuild");
 
 // 1. Script do navegador
 await build({
@@ -43,12 +55,22 @@ const pageModule = await import(`data:text/javascript;base64,${Buffer.from(pageB
 const pageHtml = pageModule.renderPage();
 
 // 3. CSS do Tailwind
-const tailwind = file(`node_modules/.bin/tailwindcss${process.platform === "win32" ? ".cmd" : ""}`);
-const css = execFileSync(tailwind, ["--input", file("src/styles.css"), "--minify"], {
-  cwd: root,
-  encoding: "utf8",
-  stdio: ["ignore", "pipe", "ignore"],
-}).trim();
+// A entrada fica temporariamente em scripts/, para o `@import "tailwindcss"` achar o
+// Tailwind em scripts/node_modules; as classes são lidas dos arquivos .ts de src/.
+const tailwind = join(tools, `node_modules/.bin/tailwindcss${process.platform === "win32" ? ".cmd" : ""}`);
+const tailwindInput = join(tools, ".entrada-tailwind.css");
+writeFileSync(tailwindInput, `@import "tailwindcss" source(none);\n@source "../src/**/*.ts";\n${readFileSync(file("src/styles.css"), "utf8")}`);
+let css;
+try {
+  css = execFileSync(tailwind, ["--input", tailwindInput, "--minify"], {
+    cwd: tools,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+    shell: process.platform === "win32",
+  }).trim();
+} finally {
+  rmSync(tailwindInput, { force: true });
+}
 if (!css.includes(".hidden{") || !css.includes("--color-gold")) {
   throw new Error("O CSS gerado pelo Tailwind parece incompleto. Nada foi alterado.");
 }

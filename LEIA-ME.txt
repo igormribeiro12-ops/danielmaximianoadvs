@@ -30,7 +30,12 @@ src/              Todo o código, em TypeScript. Não é publicado: o .htaccess 
   sections/         Uma função por seção da página.
   utils/html.ts     Funções de apoio.
 
-scripts/build.mjs O comando que monta o site (npm run montar). Não é publicado.
+scripts/          Não é publicado.
+  build.mjs         O comando que monta o site (npm run montar).
+  package.json      As ferramentas do build (esbuild e Tailwind). Ficam aqui, e não no
+                    package.json principal, de propósito: a Hostinger instala o
+                    package.json principal a cada implantação, e com essas ferramentas
+                    lá a implantação falhou. Não mova para o principal.
 
 COMO PUBLICAR NA HOSTINGER
 
@@ -66,9 +71,9 @@ Não precisa instalar nada no servidor: o index.html e o dist/main.js já vão p
 DEPOIS DE ALTERAR O CÓDIGO
 
 Textos, equipe e áreas ficam em src/. Depois de alterar qualquer arquivo ali, monte o site:
-  npm install       (só na primeira vez, para baixar as ferramentas)
+  (na primeira vez, o próprio npm run montar baixa as ferramentas sozinho)
   npm run montar     (gera o conteúdo e o CSS dentro do index.html e o dist/main.js)
-Para conferir os tipos: npm run typecheck
+Para conferir os tipos: npm install (só na primeira vez) e depois npm run typecheck
 Depois, envie o index.html (e o dist/main.js) para o servidor, ou implante de novo pelo Git.
 
 Importante: o conteúdo do site está escrito dentro do index.html, para o Google ler sem

@@ -2,13 +2,10 @@
   "name": "daniel-maximiano-advogados",
   "private": true,
   "scripts": {
-    "montar": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "montar": "node scripts/build.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.1.11",
-    "esbuild": "0.28.2",
-    "tailwindcss": "4.1.11",
     "typescript": "5.6"
   }
 }
