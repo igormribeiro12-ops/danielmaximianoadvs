@@ -56,6 +56,13 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Endereços em inglês para as páginas institucionais (usados no rodapé), porque
+  # agentes de IA procuram por about, contact, terms e privacy.
+  RewriteRule ^about/?$ /sobre/ [L,R=301]
+  RewriteRule ^contact/?$ /contato/ [L,R=301]
+  RewriteRule ^terms/?$ /termos-de-uso/ [L,R=301]
+  RewriteRule ^privacy/?$ /politica-de-privacidade/ [L,R=301]
+
   # Servidor MCP (mcp.php), no endereço /mcp
   RewriteRule ^mcp/?$ mcp.php [L]
 
