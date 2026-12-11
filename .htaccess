@@ -11,11 +11,18 @@
   # Para agentes de IA: a página anuncia o llms.txt, a versão em Markdown e o servidor MCP.
   # (index.md é relativo: em /sobre/ aponta para /sobre/index.md.)
   <FilesMatch "^index\.html$">
-    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+    Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", <index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
   </FilesMatch>
   # A mesma página pode sair em HTML ou Markdown, conforme o cabeçalho Accept.
   <FilesMatch "^index\.(html|md)$">
-    Header always append Vary "Accept"
+    Header always merge Vary "Accept"
+  </FilesMatch>
+  # Markdown e texto em UTF-8 (os textos têm acentos).
+  <FilesMatch "\.md$">
+    Header always set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "\.txt$">
+    Header always set Content-Type "text/plain; charset=utf-8"
   </FilesMatch>
   # Arquivos para agentes podem ser lidos de qualquer site.
   <FilesMatch "^(llms\.txt|index\.md|escritorio\.json|server-card\.json)$">
@@ -25,7 +32,6 @@
 
 # Tipos dos arquivos para agentes de IA
 AddType text/markdown .md
-AddCharset utf-8 .md .txt .json
 
 # Página inicial do site
 DirectoryIndex index.html
