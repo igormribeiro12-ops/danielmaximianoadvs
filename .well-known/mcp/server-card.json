@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "br.com.danielmaximianoadvogados/escritorio",
+  "title": "Daniel Maximiano Advogados",
+  "description": "Read-only public information about the Daniel Maximiano Advogados law firm in Canaã dos Carajás, Pará, Brazil: contact details, practice areas, team and site pages (content in Brazilian Portuguese). Informational only; not legal advice.",
+  "serverInfo": {
+    "name": "daniel-maximiano-advogados",
+    "title": "Daniel Maximiano Advogados",
+    "version": "1.0.0"
+  },
+  "websiteUrl": "https://danielmaximianoadvogados.com.br/",
+  "documentationUrl": "https://danielmaximianoadvogados.com.br/llms.txt",
+  "iconUrl": "https://danielmaximianoadvogados.com.br/assets/favicon.png",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://danielmaximianoadvogados.com.br/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://danielmaximianoadvogados.com.br/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    { "name": "get_firm_info", "description": "Public profile of the firm: description, location, founder, contacts, mission, values and site pages." },
+    { "name": "list_practice_areas", "description": "Practice areas with summaries; pass `area` for the full description of one area." },
+    { "name": "list_team", "description": "Lawyers and staff with role, education and specialties." },
+    { "name": "get_page_markdown", "description": "One page of the site as Markdown." },
+    { "name": "create_whatsapp_link", "description": "WhatsApp link with a pre-filled message to the firm. Sends nothing." }
+  ]
+}

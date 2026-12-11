@@ -7,7 +7,7 @@ export const team: TeamContent = {
   "founder": {
     "name": "Daniel Maximiano",
     "role": "Sócio-fundador",
-    "photo": "assets/equipe/daniel-maximiano.jpg?v=2",
+    "photo": "/assets/equipe/daniel-maximiano.jpg?v=2",
     "photoAlt": "Dr. Daniel Maximiano, sócio-fundador, no escritório",
     "bio": "Daniel Maximiano é sócio-fundador do escritório Daniel Maximiano Advogados. Com uma atuação alicerçada na excelência técnica e na eficiência, dedica-se à busca incansável por resultados estratégicos e resolutivos. Aliando sua sólida experiência prática à sua vivência como professor de Direito, atua de forma proativa para oferecer soluções jurídicas seguras, atendendo com rigor, ética e transparência aos interesses de cada cliente.",
     "facts": [
@@ -25,7 +25,7 @@ export const team: TeamContent = {
     {
       "name": "Nill Amstrong",
       "role": "Advogado",
-      "photo": "assets/equipe/nill-amstrong.jpg",
+      "photo": "/assets/equipe/nill-amstrong.jpg",
       "photoAlt": "Nill Amstrong, advogado",
       "highlights": [
         "Advogado formado pela Faculdade Gamaliel (FATEFIG)",
@@ -38,7 +38,7 @@ export const team: TeamContent = {
     {
       "name": "Laudice Albuquerque",
       "role": "Advogada",
-      "photo": "assets/equipe/laudice-albuquerque.jpg",
+      "photo": "/assets/equipe/laudice-albuquerque.jpg",
       "photoAlt": "Laudice Albuquerque, advogada",
       "highlights": [
         "Advogada formada pela Universidade Tiradentes",
@@ -48,7 +48,7 @@ export const team: TeamContent = {
     {
       "name": "Thayleyd Mendes",
       "role": "Advogada",
-      "photo": "assets/equipe/thayleyd-mendes.jpg",
+      "photo": "/assets/equipe/thayleyd-mendes.jpg",
       "photoAlt": "Thayleyd Mendes, advogada",
       "highlights": [
         "Advogada formada pela Faculdade Gamaliel (FATEFIG)",
@@ -59,7 +59,7 @@ export const team: TeamContent = {
     {
       "name": "Natasha Silva",
       "role": "Analista Técnica de Regularização",
-      "photo": "assets/equipe/natasha-silva.jpg",
+      "photo": "/assets/equipe/natasha-silva.jpg",
       "photoAlt": "Natasha Silva, analista técnica de regularização",
       "highlights": [
         "Bacharel em Direito",
@@ -71,7 +71,7 @@ export const team: TeamContent = {
     {
       "name": "Vitória Fernandes Feitosa",
       "role": "Advogada",
-      "photo": "assets/equipe/vitoria-fernandes-feitosa.jpg",
+      "photo": "/assets/equipe/vitoria-fernandes-feitosa.jpg",
       "photoAlt": "Vitória Fernandes Feitosa, advogada",
       "highlights": [
         "Advogada com atuação especializada em Direito Previdenciário, dedicada à defesa dos direitos de segurados do INSS",

@@ -1,4 +1,8 @@
+# Content-Signal (https://contentsignals.org): o conteúdo pode aparecer em buscas
+# e ser usado por assistentes de IA para responder perguntas (ai-input), mas não
+# para treinar modelos de IA (ai-train).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://danielmaximianoadvogados.com.br/sitemap.xml

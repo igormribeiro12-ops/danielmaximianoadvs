@@ -5,9 +5,12 @@
  * 2. Gera o HTML de todas as seções (src/page.ts) e grava dentro do <body> do index.html.
  * 3. Gera o CSS final com o Tailwind (src/styles.css) e grava dentro do <head> do index.html.
  * 4. Atualiza o número de versão do dist/main.js no index.html (o navegador baixa o novo).
- * 5. Se o index.html mudou, atualiza a data no sitemap.xml.
+ * 5. Gera as páginas internas (sobre/, contato/, termos-de-uso/, politica-de-privacidade/),
+ *    as versões em Markdown (index.md de cada página), o llms.txt e o dados/escritorio.json,
+ *    todos a partir de src/site.ts.
+ * 6. Se algo mudou, gera o sitemap.xml com a data de hoje.
  *
- * Só altera o que está entre os marcadores <!-- build:... --> do index.html.
+ * No index.html, só altera o que está entre os marcadores <!-- build:... -->.
  *
  * As ferramentas (esbuild e Tailwind) ficam em scripts/package.json, e não no
  * package.json principal: assim a Hostinger e a Vercel não precisam instalá-las
@@ -15,7 +18,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,17 +45,17 @@ await build({
   logLevel: "warning",
 });
 
-// 2. HTML da página
+// 2. HTML da página e das páginas internas
 const pageBundle = await build({
-  entryPoints: [file("src/page.ts")],
+  entryPoints: [file("src/site.ts")],
   bundle: true,
   format: "esm",
   platform: "neutral",
   write: false,
   logLevel: "warning",
 });
-const pageModule = await import(`data:text/javascript;base64,${Buffer.from(pageBundle.outputFiles[0].text).toString("base64")}`);
-const pageHtml = pageModule.renderPage();
+const site = await import(`data:text/javascript;base64,${Buffer.from(pageBundle.outputFiles[0].text).toString("base64")}`);
+const pageHtml = site.renderPage();
 
 // 3. CSS do Tailwind
 // A entrada fica temporariamente em scripts/, para o `@import "tailwindcss"` achar o
@@ -88,18 +91,44 @@ function replaceBetween(html, name, content) {
 }
 
 const scriptVersion = createHash("sha256").update(readFileSync(file("dist/main.js"))).digest("hex").slice(0, 8);
+const script = `dist/main.js?v=${scriptVersion}`;
 const oldIndex = readFileSync(file("index.html"), "utf8");
 let index = replaceBetween(oldIndex, "estilos", `<style>${css}</style>`);
 index = replaceBetween(index, "conteudo", pageHtml);
-index = index.replace(/dist\/main\.js(\?v=[\w-]*)?"/, () => `dist/main.js?v=${scriptVersion}"`);
+index = index.replace(/dist\/main\.js(\?v=[\w-]*)?"/, () => `${script}"`);
 
-if (index === oldIndex) {
-  console.log("index.html já estava atualizado.");
+// 5. Arquivos gerados: grava só o que mudou
+const outputs = new Map([
+  ["index.html", index],
+  ["index.md", site.renderHomeMarkdown()],
+  ["llms.txt", site.renderLlmsTxt()],
+  ["dados/escritorio.json", site.renderFirmJson()],
+]);
+for (const page of site.subpages) {
+  outputs.set(`${page.path}index.html`, site.renderSubpage(page, css, script));
+  outputs.set(`${page.path}index.md`, page.markdown());
+}
+
+const changed = [];
+for (const [name, content] of outputs) {
+  const target = file(name);
+  if (existsSync(target) && readFileSync(target, "utf8") === content) continue;
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
+  changed.push(name);
+}
+
+// 6. sitemap.xml com todas as páginas (data local, AAAA-MM-DD, só muda quando algo mudou)
+const oldSitemap = existsSync(file("sitemap.xml")) ? readFileSync(file("sitemap.xml"), "utf8") : "";
+const lastmod = changed.length ? new Date().toLocaleDateString("sv-SE") : (oldSitemap.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? new Date().toLocaleDateString("sv-SE"));
+const sitemap = site.renderSitemap(lastmod);
+if (sitemap !== oldSitemap) {
+  writeFileSync(file("sitemap.xml"), sitemap);
+  changed.push("sitemap.xml");
+}
+
+if (changed.length === 0) {
+  console.log("Tudo já estava atualizado.");
 } else {
-  writeFileSync(file("index.html"), index);
-  // 5. Data da última alteração no sitemap.xml (data local, AAAA-MM-DD)
-  const today = new Date().toLocaleDateString("sv-SE");
-  const sitemap = readFileSync(file("sitemap.xml"), "utf8");
-  writeFileSync(file("sitemap.xml"), sitemap.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${today}</lastmod>`));
-  console.log(`index.html atualizado (conteúdo ${Math.round(pageHtml.length / 1024)} KB, CSS ${Math.round(css.length / 1024)} KB). sitemap.xml: ${today}.`);
+  console.log(`Atualizados: ${changed.join(", ")} (conteúdo ${Math.round(pageHtml.length / 1024)} KB, CSS ${Math.round(css.length / 1024)} KB).`);
 }

@@ -7,7 +7,25 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Para agentes de IA: a página anuncia o llms.txt, a versão em Markdown e o servidor MCP.
+  # (index.md é relativo: em /sobre/ aponta para /sobre/index.md.)
+  <FilesMatch "^index\.html$">
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+  </FilesMatch>
+  # A mesma página pode sair em HTML ou Markdown, conforme o cabeçalho Accept.
+  <FilesMatch "^index\.(html|md)$">
+    Header always append Vary "Accept"
+  </FilesMatch>
+  # Arquivos para agentes podem ser lidos de qualquer site.
+  <FilesMatch "^(llms\.txt|index\.md|escritorio\.json|server-card\.json)$">
+    Header always set Access-Control-Allow-Origin "*"
+  </FilesMatch>
 </IfModule>
+
+# Tipos dos arquivos para agentes de IA
+AddType text/markdown .md
+AddCharset utf-8 .md .txt .json
 
 # Página inicial do site
 DirectoryIndex index.html
@@ -31,6 +49,16 @@ DirectoryIndex index.html
   # Redireciona HTTP para HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Servidor MCP (mcp.php), no endereço /mcp
+  RewriteRule ^mcp/?$ mcp.php [L]
+
+  # Agentes de IA que pedem Markdown (Accept: text/markdown) recebem o index.md da página
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.+?)/?$ $1/index.md [L]
 </IfModule>
 
 # Cache de imagens e scripts. A página (HTML) é conferida a cada visita,

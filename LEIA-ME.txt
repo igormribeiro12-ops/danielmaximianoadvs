@@ -7,8 +7,24 @@ O site fica na raiz do repositório. É assim que a Hostinger espera encontrá-l
 index.html        A página completa: SEO (título, descrição, dados para o Google),
                   estilos e todo o conteúdo. As partes entre os marcadores
                   <!-- build:... --> são geradas pelo `npm run montar`: não edite à mão.
-robots.txt        Diz aos buscadores que podem ler o site e onde está o sitemap.
-sitemap.xml       Lista de páginas para o Google. A data é atualizada pelo build.
+sobre/, contato/, termos-de-uso/, politica-de-privacidade/
+                  Páginas internas (index.html de cada pasta). Geradas pelo
+                  `npm run montar` a partir de src/site.ts: não edite à mão.
+robots.txt        Diz aos buscadores que podem ler o site e onde está o sitemap. A linha
+                  Content-Signal diz como o conteúdo pode ser usado por IA (pode aparecer
+                  em buscas e respostas, mas não pode treinar modelos).
+sitemap.xml       Lista de páginas para o Google. Gerado pelo build.
+
+PARA AGENTES DE IA (gerados pelo `npm run montar`, exceto quando indicado)
+index.md          Versão em Markdown de cada página (também em sobre/index.md etc.). O
+                  .htaccess entrega o Markdown quando o agente pede Accept: text/markdown.
+llms.txt          Resumo do site para IA, com links para as páginas.
+dados/escritorio.json
+                  Contatos, áreas e equipe em JSON. Lido pelas ferramentas WebMCP e pelo mcp.php.
+mcp.php           Servidor MCP somente leitura, no endereço /mcp (escrito à mão).
+.well-known/mcp/server-card.json
+                  Descreve o servidor MCP para agentes (escrito à mão).
+src/webmcp.ts     Ferramentas WebMCP que o site registra no navegador (vão no dist/main.js).
 googlea5541b5109f1999d.html
                   Verificação do Google Search Console. Não apague nem altere:
                   sem ele o Google perde a verificação do site.
@@ -21,6 +37,10 @@ assets/           Imagens (logo, fachada, fotos da equipe). compartilhamento.jpg
 
 src/              Todo o código, em TypeScript. Não é publicado: o .htaccess bloqueia.
   page.ts           Junta as seções da página (usado pelo build).
+  site.ts           Páginas internas, llms.txt, dados/escritorio.json e sitemap (usado pelo build).
+  markdown.ts       Versões em Markdown das páginas.
+  data/firm.ts      Dados do escritório (contatos, textos do "Sobre").
+  data/legal.ts     Textos dos Termos de uso e da Política de privacidade.
   main.ts           Liga o menu do celular (vira o dist/main.js).
   styles.css        Cores, fontes e estilos próprios (o build gera o CSS final).
   menu.ts           Menu do celular e cabeçalho.
@@ -62,14 +82,14 @@ Opção 1 — Git (puxa direto do GitHub):
      automática e cadastre o webhook no GitHub.
 
 Opção 2 — Gerenciador de Arquivos:
-  1. Compacte em um .zip: index.html, .htaccess, robots.txt, sitemap.xml,
-     googlea5541b5109f1999d.html, dist e assets.
+  1. Compacte em um .zip: index.html, index.md, .htaccess, robots.txt, sitemap.xml,
+     llms.txt, mcp.php, googlea5541b5109f1999d.html, e as pastas dist, assets, dados,
+     .well-known, sobre, contato, termos-de-uso e politica-de-privacidade.
   2. No hPanel, abra Arquivos > Gerenciador de Arquivos e entre na pasta public_html.
   3. Envie o .zip e extraia ali mesmo. Confira que o index.html ficou direto em public_html.
 
 Opção 3 — FTP (FileZilla):
-  Envie index.html, .htaccess, robots.txt, sitemap.xml, googlea5541b5109f1999d.html,
-  dist e assets para a pasta public_html do servidor.
+  Envie os mesmos arquivos e pastas da Opção 2 para a pasta public_html do servidor.
 
 Não precisa instalar nada no servidor: o index.html e o dist/main.js já vão prontos.
 
@@ -79,7 +99,7 @@ Textos, equipe e áreas ficam em src/. Depois de alterar qualquer arquivo ali, m
   (na primeira vez, o próprio npm run montar baixa as ferramentas sozinho)
   npm run montar     (gera o conteúdo e o CSS dentro do index.html e o dist/main.js)
 Para conferir os tipos: npm install (só na primeira vez) e depois npm run typecheck
-Depois, envie o index.html (e o dist/main.js) para o servidor, ou implante de novo pelo Git.
+Depois, envie os arquivos gerados para o servidor, ou implante de novo pelo Git.
 
 Importante: o conteúdo do site está escrito dentro do index.html, para o Google ler sem
 precisar rodar JavaScript. Por isso, sem o `npm run montar` a alteração não aparece no site.
@@ -101,4 +121,5 @@ SEO (GOOGLE)
     Daniel Maximiano, site) ficam no <head> do index.html, fora dos marcadores do build.
     Se mudar telefone, Instagram ou áreas de atuação, atualize também o bloco
     <script type="application/ld+json"> no index.html.
-  - Se um dia o site ganhar novas páginas, inclua cada uma no sitemap.xml.
+  - Novas páginas internas entram em `subpages`, no src/site.ts: o build gera a página,
+    o Markdown, o llms.txt e o sitemap.xml.

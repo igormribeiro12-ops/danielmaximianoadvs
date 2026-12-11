@@ -1,0 +1,39 @@
+# Daniel Maximiano Advogados
+
+> Escritório de advocacia em Canaã dos Carajás – PA (Brasil), fundado por Daniel Maximiano. Banca moderna e especializada, com atuação em Canaã dos Carajás e região. Atende pessoas físicas, empresas e outras entidades em 8 áreas do Direito, de forma consultiva e contenciosa.
+
+O site está em português do Brasil. Cada página tem uma versão em Markdown (o mesmo endereço com index.md no fim, ou pedindo Accept: text/markdown). Conteúdo de caráter exclusivamente informativo, em observância ao Código de Ética e Disciplina da OAB e ao Provimento nº 205/2021 do Conselho Federal da OAB. Não constitui aconselhamento jurídico.
+
+- Telefone e WhatsApp: +55 94 98400-1075 (https://wa.me/5594984001075)
+- E-mail: danielmaximiano@gmail.com
+- Instagram: https://www.instagram.com/Dmadv_s
+- Atuação: Canaã dos Carajás – PA e região
+
+## Páginas
+
+- [Início](https://danielmaximianoadvogados.com.br/index.md): apresentação, áreas de atuação, profissionais e contato
+- [Sobre o escritório](https://danielmaximianoadvogados.com.br/sobre/index.md): Conheça o escritório Daniel Maximiano Advogados, em Canaã dos Carajás – PA: história, missão, visão, valores e equipe de profissionais.
+- [Contato](https://danielmaximianoadvogados.com.br/contato/index.md): Fale com o escritório Daniel Maximiano Advogados em Canaã dos Carajás – PA: telefone e WhatsApp (94) 98400-1075, e-mail e Instagram.
+- [Termos de uso](https://danielmaximianoadvogados.com.br/termos-de-uso/index.md): Termos de uso do site do escritório Daniel Maximiano Advogados: caráter informativo, propriedade intelectual e responsabilidades.
+- [Política de privacidade](https://danielmaximianoadvogados.com.br/politica-de-privacidade/index.md): Como o escritório Daniel Maximiano Advogados trata dados pessoais, conforme a Lei Geral de Proteção de Dados (LGPD).
+
+## Áreas de atuação
+
+- Direito Empresarial: Advocacia preventiva que antecipa riscos e problemas legais e orienta o empresário em cada situação, evitando prejuízos financeiros e protegendo o patrimônio da empresa e dos sócios, seja de forma preventiva ou contenciosa.
+- Direito Trabalhista: Assistência jurídica preventiva às empresas, do recrutamento e seleção à rescisão contratual, e defesa completa em todos os estágios do processo, inclusive com sustentações orais nos Tribunais Regionais e Superiores. Equipe com formação jurídica e contábil, especialista em cálculos judiciais, com processos de condenação “zero”.
+- Direito Civil: O ramo mais extenso do Direito brasileiro: obrigações, responsabilidade civil, coisas, contratos, família e sucessões. Advogados especializados oferecem um pacote personalizado de soluções jurídicas, preventivas ou resolutivas.
+- Advocacia e Compliance: A advocacia moderna previne riscos e promove segurança jurídica. Um programa de compliance eficaz fortalece a cultura da ética e da boa conduta, orienta comportamentos e reflete na saúde financeira e reputacional da empresa. O escritório integra assessoria jurídica personalizada e programas de compliance estruturados.
+- Direito Criminal: O Direito Criminal (ou Direito Penal) é o ramo do ordenamento jurídico responsável por regular o poder punitivo do Estado, protegendo os bens jurídicos mais fundamentais da sociedade. Em nosso escritório, compreendemos que a atuação na esfera criminal exige mais do que excelência técnica; demanda empatia, discrição, combatividade e um compromisso inabalável com as garantias constitucionais do cidadão.
+- Direito Previdenciário: O Direito Previdenciário é o ramo jurídico dedicado a garantir a proteção social aos cidadãos, assegurando o amparo financeiro em momentos de vulnerabilidade, incapacidade ou após anos de dedicação ao trabalho. Em nosso escritório, compreendemos que por trás de cada benefício existe um projeto de vida, o sustento de uma família e o direito fundamental à dignidade.
+- Direito Ambiental: O Direito Ambiental é o pilar que garante a segurança jurídica para o desenvolvimento sustentável das atividades econômicas. Em um cenário de fiscalizações rigorosas e normas complexas, atuar em conformidade com a legislação deixou de ser apenas uma obrigação legal para se tornar um diferencial competitivo.
+- Direito Imobiliário: As operações imobiliárias lidam diretamente com o patrimônio, os investimentos e, muitas vezes, o projeto de vida dos nossos clientes. Por envolverem altos valores financeiros e uma burocracia complexa, qualquer falha documental ou contratual pode resultar em prejuízos incalculáveis e litígios desgastantes.
+
+## Para agentes
+
+- [Dados do escritório em JSON](https://danielmaximianoadvogados.com.br/dados/escritorio.json): contatos, áreas de atuação e equipe
+- [Servidor MCP](https://danielmaximianoadvogados.com.br/mcp): ferramentas somente leitura com os dados do escritório (Streamable HTTP, sem autenticação); descrito em https://danielmaximianoadvogados.com.br/.well-known/mcp/server-card.json
+- No navegador, o site registra ferramentas WebMCP (navigator.modelContext) com os mesmos dados
+
+## Optional
+
+- [Sitemap](https://danielmaximianoadvogados.com.br/sitemap.xml)
